@@ -1,0 +1,4 @@
+algorithm,vocab_size,sample_tokens,unk_share,Україна,навчання,електромагнітогідродинаміка
+BPE,600,662,0.0,3,4,16
+WordPiece,600,743,0.0,2,4,17
+Unigram,600,669,0.0,3,4,17

@@ -1,0 +1,10 @@
+.venv/
+.cache/
+.tmp/
+.runtime/
+.artifacts/
+ztu_pdfs/
+__pycache__/
+*.pyc
+.demo_artifacts/*.pt
+.demo_artifacts/*adapter*/

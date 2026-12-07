@@ -1,0 +1,83 @@
+{
+  "sentiment": [
+    {
+      "label": "positive",
+      "score": 0.46428239345550537
+    },
+    {
+      "label": "negative",
+      "score": 0.9801031947135925
+    }
+  ],
+  "zero_shot": {
+    "sequence": "This is a course about the Transformers library",
+    "labels": [
+      "education",
+      "business",
+      "politics"
+    ],
+    "scores": [
+      0.43914198875427246,
+      0.38672420382499695,
+      0.17413383722305298
+    ]
+  },
+  "generation": [
+    {
+      "generated_text": "In this course, we will teach you how to design and evaluate web applications using HTML, CSS, and JavaScript.\n\nWhat are the key"
+    },
+    {
+      "generated_text": "In this course, we will teach you how to navigate through daily life, work, and learn, and how to avoid procrastination and other mental habits that"
+    }
+  ],
+  "fill_mask": [
+    {
+      "score": 0.247836172580719,
+      "token": 13192,
+      "token_str": "model",
+      "sequence": "This course will teach you all about model models."
+    },
+    {
+      "score": 0.11787895113229752,
+      "token": 22441,
+      "token_str": "models",
+      "sequence": "This course will teach you all about models models."
+    }
+  ],
+  "ner": [
+    {
+      "entity_group": "PER",
+      "score": 0.9995273351669312,
+      "word": "Sylvain",
+      "start": 11,
+      "end": 18
+    },
+    {
+      "entity_group": "ORG",
+      "score": 0.8768760561943054,
+      "word": "Hugging Face",
+      "start": 33,
+      "end": 45
+    },
+    {
+      "entity_group": "LOC",
+      "score": 0.9996826648712158,
+      "word": "Brooklyn",
+      "start": 49,
+      "end": 57
+    }
+  ],
+  "table_qa": {
+    "answer": "AVERAGE > 36542",
+    "coordinates": [
+      [
+        0,
+        1
+      ]
+    ],
+    "cells": [
+      "36542"
+    ],
+    "aggregator": "AVERAGE"
+  }
+}

@@ -1,0 +1,271 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+CELL 0 import os, time, json, random
+Actual GPU: Tesla T4 (7, 5)
+CELL 4 import sys
+CELL 6 print('Colab GPU subprocess execution:',torch.cuda.is_available())
+Colab GPU subprocess execution: True
+CELL 8 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+Використовуємо: cuda
+GPU: Tesla T4
+CELL 10 ARTIFACT_DIR=str(Path.cwd()/'gpu_artifacts_eval50')
+CELL 13 from datasets import load_dataset
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_auth.py:138: UserWarning: 
+Error while fetching `HF_TOKEN` secret value from your vault: 'Requesting secret HF_TOKEN timed out. Secrets can only be fetched when running from the Colab UI.'.
+  warnings.warn(f"\nError while fetching `HF_TOKEN` secret value from your vault: '{str(e)}'.")
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Усього віршів у датасеті: 17918
+Колонки: ['author', 'author_url', 'poem_name', 'poem_url', 'context_author', 'context_poem_name', 'context_poem']
+CELL 15 poems_df = poems_dataset.to_pandas()
+Розмір корпусу: 60886196 символів
+Перші 500 символів корпусу:
+ У гостинній бавилися розмовою три добре знайомі особи.
+
+Обі панночки торочили свою звичайну, мляву розмову, мололи дрібними язичками, як на коловороті, закрашували забаву штучними, але пустими дотепами, перекидалися за-мітними поглядами, переплітали невинну розмову більше або менше невинними сплетнями.
+
+Він сидів набоці вигідно у кріслі, слухав оклепаного розговору і банальних дотепів, нудився і... від часу до часу зівав.
+
+Думав свою думку і впертим мовчанням, себто маломов-ністю, в товаристві д
+CELL 17 words = corpus_text.split()
+Слів (з повторами):    9941806
+Унікальних слів:       994965
+Приклад уривку:
+
+У гостинній бавилися розмовою три добре знайомі особи.
+
+Обі панночки торочили свою звичайну, мляву розмову, мололи дрібними язичками, як на коловороті, закрашували забаву штучними, але пустими дотепами, перекидалися за-мітними поглядами, переплітали невинну розмову більше або менше невинними сплетнями.
+
+Він сидів набоці вигідно у кріслі, слухав оклепаного розговору і банальних дотепів, нудився і... від часу до часу зівав.
+
+Думав свою думку і впертим мовчанням, себто маломов-ністю, в товаристві д
+CELL 20 VOCAB_SIZE = 16000
+
+
+
+Розмір словника (BPE): 16000
+CELL 22 import gc
+Токенів у корпусі (обраний токенізатор): 18421968
+Токенів поза словником (<unk>): 0.0%
+Форма закодованого корпусу: torch.Size([18421968])
+CELL 24 split_idx = int(len(data) * 0.9)
+train: torch.Size([16579771])  val: torch.Size([1842197])
+CELL 27 CONTEXT_LEN = 64        # скільки попередніх токенів бачить модель
+CELL 29 def get_batch(split: str):
+Форма батчу x: torch.Size([64, 64])  y: torch.Size([64, 64])
+CELL 31 class AttentionHead(nn.Module):
+CELL 33 class MultiHeadAttention(nn.Module):
+CELL 35 class FeedForward(nn.Module):
+CELL 37 class MiniGPT(nn.Module):
+CELL 39 model = MiniGPT(
+Кількість параметрів: 4,912,000
+CELL 41 from torch.utils.tensorboard import SummaryWriter
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795101990.500436   10701 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795101994.143405   10701 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+iter     0  train_loss=9.758  val_loss=9.761  (0.0 хв)
+iter    50  train_loss=7.941  val_loss=7.952  (0.1 хв)
+iter   100  train_loss=7.492  val_loss=7.498  (0.2 хв)
+iter   150  train_loss=7.419  val_loss=7.408  (0.2 хв)
+iter   200  train_loss=7.329  val_loss=7.327  (0.3 хв)
+iter   250  train_loss=7.256  val_loss=7.262  (0.4 хв)
+iter   300  train_loss=7.219  val_loss=7.220  (0.4 хв)
+iter   350  train_loss=7.162  val_loss=7.179  (0.5 хв)
+iter   400  train_loss=7.135  val_loss=7.143  (0.5 хв)
+iter   450  train_loss=7.097  val_loss=7.102  (0.6 хв)
+iter   500  train_loss=7.051  val_loss=7.068  (0.7 хв)
+iter   550  train_loss=7.014  val_loss=7.017  (0.7 хв)
+iter   600  train_loss=6.984  val_loss=6.992  (0.8 хв)
+iter   650  train_loss=6.942  val_loss=6.954  (0.9 хв)
+iter   700  train_loss=6.927  val_loss=6.917  (0.9 хв)
+iter   750  train_loss=6.879  val_loss=6.875  (1.0 хв)
+iter   800  train_loss=6.840  val_loss=6.859  (1.1 хв)
+iter   850  train_loss=6.802  val_loss=6.827  (1.1 хв)
+iter   900  train_loss=6.773  val_loss=6.786  (1.2 хв)
+iter   950  train_loss=6.749  val_loss=6.756  (1.3 хв)
+iter  1000  train_loss=6.721  val_loss=6.741  (1.3 хв)
+iter  1050  train_loss=6.686  val_loss=6.712  (1.4 хв)
+iter  1100  train_loss=6.667  val_loss=6.685  (1.5 хв)
+iter  1150  train_loss=6.649  val_loss=6.691  (1.5 хв)
+iter  1200  train_loss=6.627  val_loss=6.633  (1.6 хв)
+iter  1250  train_loss=6.607  val_loss=6.620  (1.7 хв)
+iter  1300  train_loss=6.587  val_loss=6.602  (1.7 хв)
+iter  1350  train_loss=6.569  val_loss=6.595  (1.8 хв)
+iter  1400  train_loss=6.541  val_loss=6.580  (1.9 хв)
+iter  1450  train_loss=6.548  val_loss=6.552  (1.9 хв)
+iter  1500  train_loss=6.512  val_loss=6.545  (2.0 хв)
+iter  1550  train_loss=6.499  val_loss=6.507  (2.1 хв)
+iter  1600  train_loss=6.489  val_loss=6.505  (2.1 хв)
+iter  1650  train_loss=6.455  val_loss=6.483  (2.2 хв)
+iter  1700  train_loss=6.459  val_loss=6.490  (2.3 хв)
+iter  1750  train_loss=6.449  val_loss=6.458  (2.3 хв)
+iter  1800  train_loss=6.438  val_loss=6.454  (2.4 хв)
+iter  1850  train_loss=6.411  val_loss=6.446  (2.5 хв)
+iter  1900  train_loss=6.401  val_loss=6.409  (2.5 хв)
+iter  1950  train_loss=6.406  val_loss=6.424  (2.6 хв)
+iter  2000  train_loss=6.378  val_loss=6.409  (2.7 хв)
+iter  2050  train_loss=6.388  val_loss=6.380  (2.7 хв)
+iter  2100  train_loss=6.349  val_loss=6.386  (2.8 хв)
+iter  2150  train_loss=6.321  val_loss=6.389  (2.9 хв)
+iter  2200  train_loss=6.315  val_loss=6.356  (2.9 хв)
+iter  2250  train_loss=6.318  val_loss=6.332  (3.0 хв)
+iter  2300  train_loss=6.293  val_loss=6.350  (3.1 хв)
+iter  2350  train_loss=6.286  val_loss=6.317  (3.1 хв)
+iter  2400  train_loss=6.276  val_loss=6.314  (3.2 хв)
+iter  2450  train_loss=6.281  val_loss=6.308  (3.3 хв)
+iter  2500  train_loss=6.261  val_loss=6.312  (3.3 хв)
+iter  2550  train_loss=6.252  val_loss=6.285  (3.4 хв)
+iter  2600  train_loss=6.238  val_loss=6.282  (3.5 хв)
+iter  2650  train_loss=6.214  val_loss=6.252  (3.5 хв)
+iter  2700  train_loss=6.229  val_loss=6.266  (3.6 хв)
+iter  2750  train_loss=6.226  val_loss=6.238  (3.7 хв)
+iter  2800  train_loss=6.185  val_loss=6.250  (3.7 хв)
+iter  2850  train_loss=6.194  val_loss=6.237  (3.8 хв)
+iter  2900  train_loss=6.173  val_loss=6.225  (3.9 хв)
+iter  2950  train_loss=6.166  val_loss=6.206  (3.9 хв)
+iter  3000  train_loss=6.166  val_loss=6.201  (4.0 хв)
+iter  3050  train_loss=6.146  val_loss=6.173  (4.1 хв)
+iter  3100  train_loss=6.124  val_loss=6.180  (4.2 хв)
+iter  3150  train_loss=6.148  val_loss=6.165  (4.2 хв)
+iter  3200  train_loss=6.125  val_loss=6.164  (4.3 хв)
+iter  3250  train_loss=6.122  val_loss=6.148  (4.4 хв)
+iter  3300  train_loss=6.112  val_loss=6.151  (4.4 хв)
+iter  3350  train_loss=6.094  val_loss=6.137  (4.5 хв)
+iter  3400  train_loss=6.082  val_loss=6.118  (4.6 хв)
+iter  3450  train_loss=6.070  val_loss=6.132  (4.6 хв)
+iter  3500  train_loss=6.073  val_loss=6.101  (4.7 хв)
+iter  3550  train_loss=6.064  val_loss=6.110  (4.8 хв)
+iter  3600  train_loss=6.047  val_loss=6.098  (4.8 хв)
+iter  3650  train_loss=6.049  val_loss=6.081  (4.9 хв)
+iter  3700  train_loss=6.022  val_loss=6.097  (5.0 хв)
+iter  3750  train_loss=6.029  val_loss=6.074  (5.0 хв)
+iter  3800  train_loss=6.013  val_loss=6.077  (5.1 хв)
+iter  3850  train_loss=6.011  val_loss=6.048  (5.2 хв)
+iter  3900  train_loss=5.987  val_loss=6.048  (5.2 хв)
+iter  3950  train_loss=5.983  val_loss=6.061  (5.3 хв)
+iter  4000  train_loss=5.985  val_loss=6.044  (5.4 хв)
+iter  4050  train_loss=5.976  val_loss=6.039  (5.4 хв)
+iter  4100  train_loss=5.977  val_loss=6.038  (5.5 хв)
+iter  4150  train_loss=5.953  val_loss=6.004  (5.6 хв)
+iter  4200  train_loss=5.985  val_loss=6.015  (5.6 хв)
+iter  4250  train_loss=5.957  val_loss=6.019  (5.7 хв)
+iter  4300  train_loss=5.951  val_loss=6.006  (5.8 хв)
+iter  4350  train_loss=5.938  val_loss=5.997  (5.8 хв)
+iter  4400  train_loss=5.926  val_loss=5.959  (5.9 хв)
+iter  4450  train_loss=5.905  val_loss=5.988  (6.0 хв)
+iter  4500  train_loss=5.922  val_loss=5.981  (6.0 хв)
+iter  4550  train_loss=5.913  val_loss=5.985  (6.1 хв)
+iter  4600  train_loss=5.900  val_loss=5.956  (6.2 хв)
+iter  4650  train_loss=5.903  val_loss=5.951  (6.3 хв)
+iter  4700  train_loss=5.901  val_loss=5.963  (6.3 хв)
+iter  4750  train_loss=5.887  val_loss=5.948  (6.4 хв)
+iter  4800  train_loss=5.879  val_loss=5.936  (6.5 хв)
+iter  4850  train_loss=5.874  val_loss=5.939  (6.5 хв)
+iter  4900  train_loss=5.854  val_loss=5.933  (6.6 хв)
+iter  4950  train_loss=5.873  val_loss=5.925  (6.7 хв)
+iter  5000  train_loss=5.856  val_loss=5.909  (6.7 хв)
+iter  5050  train_loss=5.854  val_loss=5.898  (6.8 хв)
+iter  5100  train_loss=5.824  val_loss=5.905  (6.9 хв)
+iter  5150  train_loss=5.843  val_loss=5.894  (6.9 хв)
+iter  5200  train_loss=5.823  val_loss=5.895  (7.0 хв)
+iter  5250  train_loss=5.813  val_loss=5.873  (7.1 хв)
+iter  5300  train_loss=5.820  val_loss=5.879  (7.1 хв)
+iter  5350  train_loss=5.814  val_loss=5.885  (7.2 хв)
+iter  5400  train_loss=5.798  val_loss=5.868  (7.3 хв)
+iter  5450  train_loss=5.784  val_loss=5.856  (7.3 хв)
+iter  5500  train_loss=5.784  val_loss=5.862  (7.4 хв)
+iter  5550  train_loss=5.803  val_loss=5.850  (7.5 хв)
+iter  5600  train_loss=5.782  val_loss=5.852  (7.5 хв)
+iter  5650  train_loss=5.765  val_loss=5.837  (7.6 хв)
+iter  5700  train_loss=5.778  val_loss=5.824  (7.7 хв)
+iter  5750  train_loss=5.768  val_loss=5.847  (7.7 хв)
+iter  5800  train_loss=5.754  val_loss=5.818  (7.8 хв)
+iter  5850  train_loss=5.758  val_loss=5.831  (7.9 хв)
+iter  5900  train_loss=5.762  val_loss=5.811  (7.9 хв)
+iter  5950  train_loss=5.733  val_loss=5.817  (8.0 хв)
+iter  6000  train_loss=5.743  val_loss=5.815  (8.1 хв)
+iter  6050  train_loss=5.737  val_loss=5.800  (8.1 хв)
+iter  6100  train_loss=5.727  val_loss=5.798  (8.2 хв)
+iter  6150  train_loss=5.746  val_loss=5.801  (8.3 хв)
+iter  6200  train_loss=5.725  val_loss=5.791  (8.3 хв)
+iter  6250  train_loss=5.729  val_loss=5.794  (8.4 хв)
+iter  6300  train_loss=5.721  val_loss=5.787  (8.5 хв)
+iter  6350  train_loss=5.712  val_loss=5.792  (8.5 хв)
+iter  6400  train_loss=5.707  val_loss=5.752  (8.6 хв)
+iter  6450  train_loss=5.705  val_loss=5.801  (8.7 хв)
+iter  6500  train_loss=5.691  val_loss=5.758  (8.7 хв)
+iter  6550  train_loss=5.703  val_loss=5.768  (8.8 хв)
+iter  6600  train_loss=5.688  val_loss=5.753  (8.9 хв)
+iter  6650  train_loss=5.681  val_loss=5.741  (8.9 хв)
+iter  6700  train_loss=5.680  val_loss=5.738  (9.0 хв)
+iter  6750  train_loss=5.670  val_loss=5.752  (9.1 хв)
+iter  6800  train_loss=5.664  val_loss=5.738  (9.1 хв)
+iter  6850  train_loss=5.657  val_loss=5.747  (9.2 хв)
+iter  6900  train_loss=5.673  val_loss=5.757  (9.3 хв)
+iter  6950  train_loss=5.644  val_loss=5.724  (9.3 хв)
+iter  7000  train_loss=5.653  val_loss=5.717  (9.4 хв)
+iter  7050  train_loss=5.637  val_loss=5.727  (9.5 хв)
+iter  7100  train_loss=5.647  val_loss=5.724  (9.5 хв)
+iter  7150  train_loss=5.632  val_loss=5.702  (9.6 хв)
+iter  7200  train_loss=5.635  val_loss=5.704  (9.7 хв)
+iter  7250  train_loss=5.633  val_loss=5.718  (9.7 хв)
+iter  7300  train_loss=5.628  val_loss=5.707  (9.8 хв)
+iter  7350  train_loss=5.617  val_loss=5.709  (9.9 хв)
+iter  7400  train_loss=5.642  val_loss=5.703  (9.9 хв)
+iter  7450  train_loss=5.624  val_loss=5.683  (10.0 хв)
+iter  7500  train_loss=5.601  val_loss=5.702  (10.0 хв)
+iter  7550  train_loss=5.606  val_loss=5.697  (10.1 хв)
+iter  7600  train_loss=5.591  val_loss=5.677  (10.2 хв)
+iter  7650  train_loss=5.600  val_loss=5.677  (10.2 хв)
+iter  7700  train_loss=5.587  val_loss=5.694  (10.3 хв)
+iter  7750  train_loss=5.584  val_loss=5.659  (10.4 хв)
+iter  7800  train_loss=5.602  val_loss=5.671  (10.4 хв)
+iter  7850  train_loss=5.585  val_loss=5.684  (10.5 хв)
+iter  7900  train_loss=5.599  val_loss=5.668  (10.6 хв)
+iter  7950  train_loss=5.586  val_loss=5.655  (10.6 хв)
+iter  7999  train_loss=5.587  val_loss=5.656  (10.7 хв)
+
+Тренування завершено за 10.7 хв
+Найкращий чекпоінт: iter 7950  (val_loss=5.655)
+EXPERIMENT_EVAL50 5.654659271240234 642.4218826293945
+CELL 43 plt.figure(figsize=(6, 3))
+CELL 45 def generate_text(state_dict_path: str, prompt: str, max_new_tokens: i
+=== Ранній чекпоінт (iter 0 ) ===
+Реве та стогне щодняякого крилами стриалим8 казаврагчім збір спог пробурРЕ кост яг лютий ліжка ут лах нос подумкиачкавжеханадить інтер звутьнуєносили хтосьич Херошу йомуимтинаитиорос Адам запис
+
+=== Найкращий чекпоінт (iter 7950, val_loss=5.655) ===
+Реве та стогне, що не було.
+
+— А ви його, мабуть, ви, не те, що в нас на них і в місті?
+
+— Ну, на що? — засміявся в собі
+CELL 46 xb,yb=get_batch('train')
+EXPERIMENT_BATCH_SHIFT_OK (64, 64)
+
+
+
+EXPERIMENT_BPE [
+  {
+    "vocab_size": 16000,
+    "poems": 17918,
+    "tokens": 18404050,
+    "tokens_per_poem": 1027.126353387655,
+    "unk_share": 0.0
+  },
+  {
+    "vocab_size": 5000,
+    "poems": 17918,
+    "tokens": 21598411,
+    "tokens_per_poem": 1205.4030025672507,
+    "unk_share": 0.0
+  }
+]
+LAB3_GPU_COMPLETE

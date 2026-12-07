@@ -1,0 +1,16 @@
+{
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "gpu": "Tesla T4, 15360 MiB",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.20.1",
+    "datasets": "4.8.5",
+    "tokenizers": "0.23.3",
+    "tensorboard": "2.21.0",
+    "matplotlib": "3.10.0",
+    "numpy": "2.4.6",
+    "nbclient": "0.10.4",
+    "nbformat": "5.11.1",
+    "accelerate": "1.15.0"
+  }
+}

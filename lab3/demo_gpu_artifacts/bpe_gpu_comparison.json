@@ -1,0 +1,16 @@
+[
+  {
+    "vocab_size": 16000,
+    "poems": 17918,
+    "tokens": 18404050,
+    "tokens_per_poem": 1027.126353387655,
+    "unk_share": 0.0
+  },
+  {
+    "vocab_size": 5000,
+    "poems": 17918,
+    "tokens": 21598411,
+    "tokens_per_poem": 1205.4030025672507,
+    "unk_share": 0.0
+  }
+]

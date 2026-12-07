@@ -1,0 +1,39 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+CELL 0 import torch,time,json
+CELL 1 from transformers import AutoModelForCausalLM, AutoTokenizer
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_auth.py:138: UserWarning: 
+Error while fetching `HF_TOKEN` secret value from your vault: 'Requesting secret HF_TOKEN timed out. Secrets can only be fetched when running from the Colab UI.'.
+  warnings.warn(f"\nError while fetching `HF_TOKEN` secret value from your vault: '{str(e)}'.")
+Модель завантажено: Qwen/Qwen3-4B
+Параметрів: 4022.468096 млн
+CELL 2 def hf_generate(prompt: str, temperature: float, top_p: float, max_new
+--- temperature=0.2, top_p=0.1 ---
+Якось уночі студент Житомирської політехніки прокинувся від дивного шуму. Він підвівся з ліжка, зігнувся, намагався зрозуміти, чому так шумить, але здавалося, що нічого не відчуває, крім відчуття тривоги і незвичайної тишини, яка навколо нього виглядала навіть глибшою, ніж звичайно.
+
+--- temperature=0.8, top_p=0.6 ---
+Якось уночі студент Житомирської політехніки прокинувся від дивного шуму. Він підвівся з ліжка, зігнувся, намагався зрозуміти, що трапилось, але навколо було тихо, лиш тільки вітер листяло вікнами. Він відкрив вікно, і він побачив, як на підлозі відбивалася світлина, яка здавалася незвичайною, навіть для нічного неба.
+
+--- temperature=1.4, top_p=0.8 ---
+Якось уночі студент Житомирської політехніки прокинувся від дивного шуму. Він підвівся з ліжка, оглянув себе у вікні, а потім відчинив двері, розглядаючи нічне небо, що здавалось вигадливо світлим.
+
+CELL 3 thinking_comparison=[]
+{
+  "enable_thinking": false,
+  "tokens": 105,
+  "seconds": 5.668298986000082,
+  "text": "Якось уночі студент Житомирської політехніки прокинувся від дивного шуму. Він підвівся з ліжка, зіштовхнувся об стіл, відкрив око, а потім — і друге, і зрозумів, що він не в одному кімнаті.<|im_end|>"
+}
+{
+  "enable_thinking": true,
+  "tokens": 300,
+  "seconds": 17.684731874000136,
+  "text": "<think>\nOkay, the user wants me to continue the sentence: \"Якось уночі студент Житомирської політехніки прокинувся від дивного шуму. Він підвівся з ліжка...\" So, first, I need to make sure I understand the original sentence correctly. It's in Ukrainian, so I should be careful with the grammar and vocabulary.\n\nThe sentence starts with a student from the Kharkiv Polytechnic University waking up from a strange noise. The next part is \"Він підвівся з ліжка...\" which translates to \"He got up from the bed...\" So the continuation should logically follow that action.\n\nI need to think about what happens next. The student is waking up, so maybe he checks the source of the noise. Since it's a strange noise, perhaps it's something unusual or mysterious. Maybe there's a supernatural element, or maybe it's a real event like a strange sound in the building.\n\nConsidering the context of a university, maybe the noise is coming from another room, or maybe it's a ghost story. Alternatively, it could be a practical situation, like a malfunctioning appliance or a neighbor's activity. But since the original sentence mentions a \"дивний шум\" (strange noise), it's probably more likely to be a supernatural or mysterious event.\n\nI should continue"
+}
+LAB3_GPU_COMPLETE

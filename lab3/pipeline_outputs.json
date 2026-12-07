@@ -1,0 +1,364 @@
+{
+  "lxyuan/distilbert-base-multilingual-cased-sentiments-student": [
+    {
+      "text": "Дякую за чудову підтримку, усе працює відмінно!",
+      "positive_probability": 0.6777066064757656,
+      "prediction": 1,
+      "reference": 1
+    },
+    {
+      "text": "Програма постійно зависає, я дуже розчарований.",
+      "positive_probability": 0.12816874884356652,
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "text": "Це найкращий курс, який я проходив.",
+      "positive_probability": 0.9834459849764061,
+      "prediction": 1,
+      "reference": 1
+    },
+    {
+      "text": "Замовлення загубили, а гроші не повернули.",
+      "positive_probability": 0.14616987505784992,
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "text": "Зручний інтерфейс і швидкі відповіді, рекомендую.",
+      "positive_probability": 0.9692953738270272,
+      "prediction": 1,
+      "reference": 1
+    },
+    {
+      "text": "Жахливий звук, слухати неможливо.",
+      "positive_probability": 0.32240645781320926,
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "text": "Викладач пояснює зрозуміло й цікаво.",
+      "positive_probability": 0.645046051053319,
+      "prediction": 1,
+      "reference": 1
+    },
+    {
+      "text": "Не купуйте це, якість дуже погана.",
+      "positive_probability": 0.14637331289301048,
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "text": "Приємно здивований якістю та швидкістю.",
+      "positive_probability": 0.7441427747288047,
+      "prediction": 1,
+      "reference": 1
+    },
+    {
+      "text": "Після оновлення все зламалося, це жах.",
+      "positive_probability": 0.17290201760666546,
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "text": "Мені дуже сподобався цей фільм, переглянув би ще.",
+      "positive_probability": 0.3770468561291448,
+      "prediction": 0,
+      "reference": 1
+    },
+    {
+      "text": "Нудна книга, шкодую витраченого часу.",
+      "positive_probability": 0.5043274190375074,
+      "prediction": 1,
+      "reference": 0
+    },
+    {
+      "text": "Майстер чудово відремонтував ноутбук.",
+      "positive_probability": 0.36954696356990235,
+      "prediction": 0,
+      "reference": 1
+    },
+    {
+      "text": "Сервіс огидний, більше сюди не повернуся.",
+      "positive_probability": 0.18695263109642138,
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "text": "Доставка була швидкою, товар перевершив очікування.",
+      "positive_probability": 0.7173234938011284,
+      "prediction": 1,
+      "reference": 1
+    },
+    {
+      "text": "Зіпсований товар і грубий продавець.",
+      "positive_probability": 0.5304366809418252,
+      "prediction": 1,
+      "reference": 0
+    },
+    {
+      "text": "Навіть після складного дня ця музика підняла мені настрій.",
+      "positive_probability": 0.642033688882301,
+      "prediction": 1,
+      "reference": 1
+    },
+    {
+      "text": "Обіцяли зручність, а я отримав самі проблеми.",
+      "positive_probability": 0.28153004717047453,
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "text": "Спочатку сумнівався, але результат виявився чудовим.",
+      "positive_probability": 0.20099892040316739,
+      "prediction": 0,
+      "reference": 1
+    },
+    {
+      "text": "Дякую за ще одну помилку замість робочого рішення.",
+      "positive_probability": 0.5249978674530997,
+      "prediction": 1,
+      "reference": 0
+    }
+  ],
+  "nlptown/bert-base-multilingual-uncased-sentiment": [
+    {
+      "text": "Дякую за чудову підтримку, усе працює відмінно!",
+      "positive_probability": 0.9437291764062457,
+      "prediction": 1,
+      "reference": 1
+    },
+    {
+      "text": "Програма постійно зависає, я дуже розчарований.",
+      "positive_probability": 0.6950380397981917,
+      "prediction": 1,
+      "reference": 0
+    },
+    {
+      "text": "Це найкращий курс, який я проходив.",
+      "positive_probability": 0.9964699204992182,
+      "prediction": 1,
+      "reference": 1
+    },
+    {
+      "text": "Замовлення загубили, а гроші не повернули.",
+      "positive_probability": 0.005790932761180366,
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "text": "Зручний інтерфейс і швидкі відповіді, рекомендую.",
+      "positive_probability": 0.9964184175296463,
+      "prediction": 1,
+      "reference": 1
+    },
+    {
+      "text": "Жахливий звук, слухати неможливо.",
+      "positive_probability": 0.0068681826225247405,
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "text": "Викладач пояснює зрозуміло й цікаво.",
+      "positive_probability": 0.9739674228447771,
+      "prediction": 1,
+      "reference": 1
+    },
+    {
+      "text": "Не купуйте це, якість дуже погана.",
+      "positive_probability": 0.00365127036546271,
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "text": "Приємно здивований якістю та швидкістю.",
+      "positive_probability": 0.9932545934436361,
+      "prediction": 1,
+      "reference": 1
+    },
+    {
+      "text": "Після оновлення все зламалося, це жах.",
+      "positive_probability": 0.015277082463422641,
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "text": "Мені дуже сподобався цей фільм, переглянув би ще.",
+      "positive_probability": 0.9836239549270761,
+      "prediction": 1,
+      "reference": 1
+    },
+    {
+      "text": "Нудна книга, шкодую витраченого часу.",
+      "positive_probability": 0.0187220399644973,
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "text": "Майстер чудово відремонтував ноутбук.",
+      "positive_probability": 0.9600176096008691,
+      "prediction": 1,
+      "reference": 1
+    },
+    {
+      "text": "Сервіс огидний, більше сюди не повернуся.",
+      "positive_probability": 0.05206378042534664,
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "text": "Доставка була швидкою, товар перевершив очікування.",
+      "positive_probability": 0.41208075964054786,
+      "prediction": 0,
+      "reference": 1
+    },
+    {
+      "text": "Зіпсований товар і грубий продавець.",
+      "positive_probability": 0.0023947934833996307,
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "text": "Навіть після складного дня ця музика підняла мені настрій.",
+      "positive_probability": 0.6597848840386105,
+      "prediction": 1,
+      "reference": 1
+    },
+    {
+      "text": "Обіцяли зручність, а я отримав самі проблеми.",
+      "positive_probability": 0.34522732684303276,
+      "prediction": 0,
+      "reference": 0
+    },
+    {
+      "text": "Спочатку сумнівався, але результат виявився чудовим.",
+      "positive_probability": 0.9329553146844146,
+      "prediction": 1,
+      "reference": 1
+    },
+    {
+      "text": "Дякую за ще одну помилку замість робочого рішення.",
+      "positive_probability": 0.147079536801942,
+      "prediction": 0,
+      "reference": 0
+    }
+  ],
+  "zero_shot": {
+    "sequence": "Студент тренує нейронну мережу для розпізнавання тексту.",
+    "labels": [
+      "кулінарія",
+      "спорт",
+      "освіта й технології"
+    ],
+    "scores": [
+      0.9073103666305542,
+      0.05019181966781616,
+      0.04249788075685501
+    ]
+  },
+  "fill_mask": [
+    {
+      "score": 0.12193349748849869,
+      "token": 10353,
+      "token_str": "##х",
+      "sequence": "Київ столицях."
+    },
+    {
+      "score": 0.052834201604127884,
+      "token": 100,
+      "token_str": "[UNK]",
+      "sequence": "Київ столиця."
+    },
+    {
+      "score": 0.0482788048684597,
+      "token": 10508,
+      "token_str": "##ми",
+      "sequence": "Київ столицями."
+    },
+    {
+      "score": 0.02654130570590496,
+      "token": 112,
+      "token_str": "'",
+      "sequence": "Київ столиця '."
+    },
+    {
+      "score": 0.025064563378691673,
+      "token": 10191,
+      "token_str": "##и",
+      "sequence": "Київ столицяи."
+    }
+  ],
+  "ner": [
+    {
+      "entity_group": "PER",
+      "score": 0.9915031790733337,
+      "word": "Нікіта",
+      "start": 0,
+      "end": 6
+    },
+    {
+      "entity_group": "LOC",
+      "score": 0.999729335308075,
+      "word": "Києві",
+      "start": 14,
+      "end": 19
+    },
+    {
+      "entity_group": "ORG",
+      "score": 0.9599383473396301,
+      "word": "Житомирській політехніці",
+      "start": 36,
+      "end": 60
+    }
+  ],
+  "table_qa_uk": {
+    "answer": "Python",
+    "coordinates": [
+      [
+        0,
+        0
+      ]
+    ],
+    "cells": [
+      "Python"
+    ],
+    "aggregator": "NONE"
+  },
+  "table_qa_control_en": {
+    "answer": "SUM > 24",
+    "coordinates": [
+      [
+        0,
+        1
+      ]
+    ],
+    "cells": [
+      "24"
+    ],
+    "aggregator": "SUM"
+  },
+  "generation": [
+    {
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "temperature": 0.2,
+      "top_p": 0.9,
+      "output": [
+        {
+          "generated_text": "Продовж одним реченням: Якось студент створив програму, яка �"
+        }
+      ],
+      "seconds": 8.743800700001884
+    },
+    {
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "temperature": 1.4,
+      "top_p": 0.9,
+      "output": [
+        {
+          "generated_text": "(Yes) I think this is a great option for you, SmolLM."
+        }
+      ],
+      "seconds": 4.877481700008502
+    }
+  ]
+}

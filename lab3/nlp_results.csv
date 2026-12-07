@@ -1,0 +1,7 @@
+kind,model,threshold,parameters,inference_seconds,accuracy,F1,calibration_accuracy
+sentiment,lxyuan/distilbert-base-multilingual-cased-sentiments-student,0.5,135326979.0,0.9678332999901613,0.4,0.4,1.0
+sentiment,nlptown/bert-base-multilingual-uncased-sentiment,0.5,167360261.0,1.8053873000026215,0.9,0.898989898989899,0.9
+threshold,lxyuan/distilbert-base-multilingual-cased-sentiments-student,0.5,,,0.4,0.4,1.0
+threshold,lxyuan/distilbert-base-multilingual-cased-sentiments-student,0.35,,,0.6,0.5833333333333333,1.0
+threshold,lxyuan/distilbert-base-multilingual-cased-sentiments-student,0.65,,,0.6,0.5238095238095238,0.9
+threshold,lxyuan/distilbert-base-multilingual-cased-sentiments-student,0.8,,,0.5,0.3333333333333333,0.7

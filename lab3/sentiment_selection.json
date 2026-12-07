@@ -1,0 +1,6 @@
+{
+  "model": "lxyuan/distilbert-base-multilingual-cased-sentiments-student",
+  "threshold": 0.5,
+  "selection": "calibration accuracy; tie: smaller model and threshold nearer .5",
+  "limits": "Мала ручна вибірка; ймовірності не калібровані; сарказм і змішані емоції складні."
+}

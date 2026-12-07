@@ -1,0 +1,9 @@
+{
+  "best_iter": 7999,
+  "best_val_loss": 5.645480155944824,
+  "last_iter": 7999,
+  "last_val_loss": 5.645480155944824,
+  "parameters": 4912000,
+  "iterations": 8000,
+  "seconds": 716.7679032879998
+}

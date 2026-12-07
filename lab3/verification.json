@@ -1,0 +1,66 @@
+{
+  "notebooks": [
+    {
+      "notebook": "qwen_gpu_checks.ipynb",
+      "executed_code_cells": 4
+    },
+    {
+      "notebook": "transformers_demo.ipynb",
+      "executed_code_cells": 25
+    },
+    {
+      "notebook": "transformers_eval50.ipynb",
+      "executed_code_cells": 22
+    },
+    {
+      "notebook": "transformers_task.ipynb",
+      "executed_code_cells": 9
+    }
+  ],
+  "models": [
+    {
+      "model": "minigpt_v1",
+      "parameters": 183016,
+      "val_loss": 4.8688641548156735,
+      "logged_evaluations": 7
+    },
+    {
+      "model": "minigpt_v2",
+      "parameters": 232808,
+      "val_loss": 4.788098907470703,
+      "logged_evaluations": 7
+    },
+    {
+      "model": "minigpt_v1_eval20",
+      "parameters": 183016,
+      "val_loss": 4.8688641548156735,
+      "logged_evaluations": 31
+    }
+  ],
+  "equal_vocabulary_size": 600,
+  "app": [
+    {
+      "text": "Дякую за чудову підтримку, усе працює відмінно!",
+      "label": "Позитивний",
+      "score": 0.6779406136231001,
+      "tip": "Подякуйте за конкретний позитивний досвід."
+    },
+    {
+      "text": "Програма постійно зависає, я дуже розчарований.",
+      "label": "Негативний",
+      "score": 0.12803372442146385,
+      "tip": "Уточніть проблему та запропонуйте наступний крок без неперевірених обіцянок."
+    }
+  ],
+  "model_sha256": {
+    "minigpt_v1.pt": "a1094d030e268ad819e2236871f4885b69582bc1e264e40398d6dbd01e31d905",
+    "minigpt_v1_eval20.pt": "4966b7d4c27c99aa12df03027173d48a4646630731ca1ea560dd15d5190ae41a",
+    "minigpt_v2.pt": "4c3b6aa6bd382f1dc9ca63beb43ee04661428a2d654ab5b0746a6d2e406a8901"
+  },
+  "gpu_experiments": {
+    "device": "Tesla T4",
+    "original_steps": 8000,
+    "eval50_steps": 8000,
+    "models": "original MiniGPT and Qwen3-4B"
+  }
+}

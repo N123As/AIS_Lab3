@@ -1,0 +1,138 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+CELL 0 import os, time, json, random
+Actual GPU: Tesla T4 (7, 5)
+CELL 4 import sys
+CELL 6 print('Colab GPU subprocess execution:',torch.cuda.is_available())
+Colab GPU subprocess execution: True
+CELL 8 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+Використовуємо: cuda
+GPU: Tesla T4
+CELL 10 ARTIFACT_DIR=str(Path.cwd()/'gpu_artifacts')
+CELL 13 from datasets import load_dataset
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_auth.py:138: UserWarning: 
+Error while fetching `HF_TOKEN` secret value from your vault: 'Requesting secret HF_TOKEN timed out. Secrets can only be fetched when running from the Colab UI.'.
+  warnings.warn(f"\nError while fetching `HF_TOKEN` secret value from your vault: '{str(e)}'.")
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Усього віршів у датасеті: 17918
+Колонки: ['author', 'author_url', 'poem_name', 'poem_url', 'context_author', 'context_poem_name', 'context_poem']
+CELL 15 poems_df = poems_dataset.to_pandas()
+Розмір корпусу: 60886196 символів
+Перші 500 символів корпусу:
+ У гостинній бавилися розмовою три добре знайомі особи.
+
+Обі панночки торочили свою звичайну, мляву розмову, мололи дрібними язичками, як на коловороті, закрашували забаву штучними, але пустими дотепами, перекидалися за-мітними поглядами, переплітали невинну розмову більше або менше невинними сплетнями.
+
+Він сидів набоці вигідно у кріслі, слухав оклепаного розговору і банальних дотепів, нудився і... від часу до часу зівав.
+
+Думав свою думку і впертим мовчанням, себто маломов-ністю, в товаристві д
+CELL 17 words = corpus_text.split()
+Слів (з повторами):    9941806
+Унікальних слів:       994965
+Приклад уривку:
+
+У гостинній бавилися розмовою три добре знайомі особи.
+
+Обі панночки торочили свою звичайну, мляву розмову, мололи дрібними язичками, як на коловороті, закрашували забаву штучними, але пустими дотепами, перекидалися за-мітними поглядами, переплітали невинну розмову більше або менше невинними сплетнями.
+
+Він сидів набоці вигідно у кріслі, слухав оклепаного розговору і банальних дотепів, нудився і... від часу до часу зівав.
+
+Думав свою думку і впертим мовчанням, себто маломов-ністю, в товаристві д
+CELL 20 VOCAB_SIZE = 16000
+
+
+
+Розмір словника (BPE): 16000
+CELL 22 import gc
+Токенів у корпусі (обраний токенізатор): 18421968
+Токенів поза словником (<unk>): 0.0%
+Форма закодованого корпусу: torch.Size([18421968])
+CELL 24 split_idx = int(len(data) * 0.9)
+train: torch.Size([16579771])  val: torch.Size([1842197])
+CELL 27 CONTEXT_LEN = 64        # скільки попередніх токенів бачить модель
+CELL 29 def get_batch(split: str):
+Форма батчу x: torch.Size([64, 64])  y: torch.Size([64, 64])
+CELL 31 class AttentionHead(nn.Module):
+CELL 33 class MultiHeadAttention(nn.Module):
+CELL 35 class FeedForward(nn.Module):
+CELL 37 class MiniGPT(nn.Module):
+CELL 39 model = MiniGPT(
+Кількість параметрів: 4,912,000
+CELL 41 from torch.utils.tensorboard import SummaryWriter
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795101155.852477    7003 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795101159.820608    7003 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+iter     0  train_loss=9.758  val_loss=9.761  (0.0 хв)
+iter   250  train_loss=7.256  val_loss=7.271  (0.2 хв)
+iter   500  train_loss=7.044  val_loss=7.076  (0.4 хв)
+iter   750  train_loss=6.872  val_loss=6.887  (0.6 хв)
+iter  1000  train_loss=6.709  val_loss=6.736  (0.8 хв)
+iter  1250  train_loss=6.586  val_loss=6.618  (1.0 хв)
+iter  1500  train_loss=6.540  val_loss=6.539  (1.2 хв)
+iter  1750  train_loss=6.437  val_loss=6.456  (1.4 хв)
+iter  2000  train_loss=6.385  val_loss=6.401  (1.7 хв)
+iter  2250  train_loss=6.306  val_loss=6.348  (1.9 хв)
+iter  2500  train_loss=6.266  val_loss=6.291  (2.1 хв)
+iter  2750  train_loss=6.191  val_loss=6.222  (2.3 хв)
+iter  3000  train_loss=6.146  val_loss=6.206  (2.5 хв)
+iter  3250  train_loss=6.101  val_loss=6.161  (2.7 хв)
+iter  3500  train_loss=6.077  val_loss=6.093  (2.9 хв)
+iter  3750  train_loss=6.030  val_loss=6.066  (3.1 хв)
+iter  4000  train_loss=5.985  val_loss=6.036  (3.4 хв)
+iter  4250  train_loss=5.942  val_loss=6.009  (3.6 хв)
+iter  4500  train_loss=5.911  val_loss=5.976  (3.8 хв)
+iter  4750  train_loss=5.898  val_loss=5.934  (4.0 хв)
+iter  5000  train_loss=5.829  val_loss=5.907  (4.2 хв)
+iter  5250  train_loss=5.828  val_loss=5.887  (4.4 хв)
+iter  5500  train_loss=5.788  val_loss=5.846  (4.6 хв)
+iter  5750  train_loss=5.765  val_loss=5.835  (4.8 хв)
+iter  6000  train_loss=5.721  val_loss=5.814  (5.0 хв)
+iter  6250  train_loss=5.700  val_loss=5.791  (5.2 хв)
+iter  6500  train_loss=5.704  val_loss=5.770  (5.5 хв)
+iter  6750  train_loss=5.685  val_loss=5.738  (5.7 хв)
+iter  7000  train_loss=5.652  val_loss=5.719  (5.9 хв)
+iter  7250  train_loss=5.629  val_loss=5.723  (6.1 хв)
+iter  7500  train_loss=5.614  val_loss=5.673  (6.3 хв)
+iter  7750  train_loss=5.589  val_loss=5.669  (6.5 хв)
+iter  7999  train_loss=5.587  val_loss=5.645  (6.7 хв)
+
+Тренування завершено за 6.7 хв
+Найкращий чекпоінт: iter 7999  (val_loss=5.645)
+CELL 43 plt.figure(figsize=(6, 3))
+CELL 45 def generate_text(state_dict_path: str, prompt: str, max_new_tokens: i
+=== Ранній чекпоінт (iter 0 ) ===
+Реве та стогне щодняякого крилами стриалим8 казаврагчім збір спог пробурРЕ кост яг лютий ліжка ут лах нос подумкиачкавжеханадить інтер звутьнуєносили хтосьич Херошу йомуимтинаитиорос Адам запис
+
+=== Найкращий чекпоінт (iter 7999, val_loss=5.645) ===
+Реве та стогне,
+Коли в мене,
+І не в його очах в землю.
+
+Швидко так в нас на землю і ніч.
+
+Ми, і в нього були над нами,
+І
+CELL 48 from transformers import AutoModelForCausalLM, AutoTokenizer
+Модель завантажено: Qwen/Qwen3-4B
+Параметрів: 4022.468096 млн
+CELL 50 def hf_generate(prompt: str, temperature: float, top_p: float, max_new
+--- temperature=0.2, top_p=0.1 ---
+Якось уночі студент Житомирської політехніки прокинувся від дивного шуму. Він підвівся з ліжка, зігнувся, намагався зрозуміти, чому так шумить, але здавалося, що нічого не відчуває, крім відчуття тривоги і незвичайної тишини, яка навколо нього виглядала навіть глибшою, ніж звичайно.
+
+--- temperature=0.8, top_p=0.6 ---
+Якось уночі студент Житомирської політехніки прокинувся від дивного шуму. Він підвівся з ліжка, зіштовхнувся об килим, відчував пульс, що різко збільшився, і вирішив, що це не просто нічний вітер — чи не щось більше. Він відкрив вікно, щоб переконатися, але зустрів лише темноту і звук, який здавався глибоким, навіть незвичайним.
+
+--- temperature=1.4, top_p=0.8 ---
+Якось уночі студент Житомирської політехніки прокинувся від дивного шуму. Він підвівся з ліжка, зовні застебнувся шафівкою, розглянувся в міцну відбита від сходинок килимку, а потім з відчуттям тривоги пошукав джерело шуму.
+
+CELL 51 Path('minigpt_gpu_evidence.json').write_text(json.dumps({'best_iter':i
+LAB3_GPU_COMPLETE

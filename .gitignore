@@ -1,0 +1,9 @@
+.venv/
+.cache/
+.tmp/
+.runtime/
+.artifacts/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.env
